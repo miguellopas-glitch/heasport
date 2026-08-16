@@ -1,0 +1,14 @@
+# Copias de seguridad
+*.bak
+
+# Variables y credenciales locales
+.env
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+
+# Archivos temporales de LibreOffice
+.~lock.*#

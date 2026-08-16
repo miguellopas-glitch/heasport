@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo>
+    <zapatilla>
+        <nombre>Modelo Original</nombre>
+        <precio>80€</precio>
+        <imagen>img/original.png</imagen>
+        <descripcion>Diseñada para la versatilidad absoluta. Ideal para todo tipo de carreras, desde entrenamientos diarios suaves hasta tus primeros kilómetros en competición.</descripcion>
+    </zapatilla>
+    <zapatilla>
+        <nombre>Modelo Brasil</nombre>
+        <precio>95€</precio>
+        <imagen>img/brasil.png</imagen>
+        <descripcion>Tracción especializada para los amantes del césped y superficies blandas. Su suela con tacos agresivos garantiza un agarre superior.</descripcion>
+    </zapatilla>
+    <zapatilla>
+        <nombre>Modelo Aura</nombre>
+        <precio>110€</precio>
+        <imagen>img/aura.png</imagen>
+        <descripcion>Domina el asfalto con la máxima amortiguación inteligente. Diseñada específicamente para absorber los impactos repetitivos en superficies duras.</descripcion>
+    </zapatilla>
+    <zapatilla>
+        <nombre>Modelo Terra</nombre>
+        <precio>125€</precio>
+        <imagen>img/terra.png</imagen>
+        <descripcion>Explora la montaña sin límites. Esta zapatilla de trail running ofrece una protección robusta contra rocas y raíces.</descripcion>
+    </zapatilla>
+    <zapatilla>
+        <nombre>Modelo España</nombre>
+        <precio>180€</precio>
+        <imagen>img/EdicionLimitada.png</imagen>
+        <descripcion>Edición exclusiva con diseño inspirado en la bandera nacional. Combina un rendimiento técnico superior con un estilo único.</descripcion>
+    </zapatilla>
+</catalogo>
