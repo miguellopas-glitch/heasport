@@ -1,0 +1,176 @@
+/* ==========================================================================
+   ACCESO Y REGISTRO DE CLIENTES
+   ========================================================================== */
+.acceso-clientes {
+    width: calc(100% - 40px);
+    max-width: 1100px;
+    box-sizing: border-box;
+    margin: 55px auto 20px;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(0, 51, 102, 0.22);
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+    backdrop-filter: blur(6px);
+}
+
+.acceso-clientes h2 {
+    margin: 0 0 8px;
+    color: #003366;
+    font-size: 28px;
+    text-align: center;
+}
+
+.acceso-introduccion {
+    margin: 0 0 24px;
+    color: #003366;
+    font-size: 17px;
+    text-align: center;
+}
+
+.formularios-acceso {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.formulario-acceso,
+.sesion-cliente {
+    box-sizing: border-box;
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(0, 51, 102, 0.18);
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
+}
+
+.formulario-acceso h3,
+.sesion-cliente h3 {
+    margin: 0 0 20px;
+    color: #003366;
+    font-size: 22px;
+    text-align: center;
+}
+
+.campo-acceso {
+    margin-bottom: 17px;
+}
+
+.campo-acceso label {
+    display: block;
+    margin-bottom: 7px;
+    color: #003366;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.campo-acceso input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #b8c3cc;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.94);
+    color: #222222;
+    font: inherit;
+}
+
+.campo-acceso input:focus {
+    border-color: #00aa55;
+    outline: 3px solid rgba(0, 170, 85, 0.18);
+}
+
+.campo-acceso small {
+    display: block;
+    margin-top: 6px;
+    color: #555555;
+    font-size: 12px;
+}
+
+.btn-acceso {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #003366;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.formulario-acceso .btn-acceso {
+    width: 100%;
+}
+
+.btn-acceso:hover {
+    background-color: #00aa55;
+    color: #ffffff;
+}
+
+.btn-cerrar-sesion {
+    background-color: #8b1e1e;
+}
+
+.btn-cerrar-sesion:hover {
+    background-color: #b32626;
+}
+
+.mensaje-acceso {
+    max-width: 760px;
+    box-sizing: border-box;
+    margin: 0 auto 24px;
+    padding: 12px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mensaje-acceso-exito {
+    border: 1px solid #148747;
+    background-color: rgba(223, 247, 232, 0.94);
+    color: #0f6b38;
+}
+
+.mensaje-acceso-error {
+    border: 1px solid #b32626;
+    background-color: rgba(255, 232, 232, 0.94);
+    color: #8b1e1e;
+}
+
+.sesion-cliente {
+    max-width: 700px;
+    margin: 0 auto;
+    color: #333333;
+    text-align: center;
+}
+
+.acciones-sesion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.acciones-sesion form {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .acceso-clientes {
+        padding: 20px;
+    }
+
+    .formularios-acceso {
+        grid-template-columns: 1fr;
+    }
+}

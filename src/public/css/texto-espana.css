@@ -1,0 +1,25 @@
+/* Descripción principal del Modelo España */
+.card-espana .card-texto > p:first-of-type {
+    font-size: 15px;
+}
+
+/* Párrafo destacado del Modelo España */
+.card-espana .card-texto .texto-destacado-espana {
+    margin-top: 12px;
+    color: #d00000;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Imagen pequeña de la Copa del Mundo */
+.card-espana .card-texto .icono-copa-mundo {
+    width: auto;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+}

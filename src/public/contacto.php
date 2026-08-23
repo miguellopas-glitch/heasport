@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="author" content="Miguel López">
 
     <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>">
 
     <title>Contacto</title>
 </head>
@@ -52,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <li><a href="index.php">HeaSport</a></li>
                 <li><a href="zapatillas.php">Zapatillas</a></li>
                 <li><a href="contacto.php">Contacto</a></li>
+                <li><a href="login.php">LOGIN</a></li>
             </ul>
         </nav>
 
@@ -62,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <h1 class="seccion-titulo">Contacto y Pedidos</h1>
 
         <p class="seccion-subtitulo">
-            Haz tu pedido personalizado o envíanos tus dudas.
+            Haz tu pedido o envíanos tus dudas.
             Te responderemos lo antes posible.
         </p>
 
@@ -122,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="form-group">
 
                     <label for="observaciones">
-                        Observaciones adicionales
+                        Observaciones
                     </label>
 
                     <textarea
