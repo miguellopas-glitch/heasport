@@ -11,7 +11,9 @@ services:
       DB_PASSWORD: ${MYSQL_PASSWORD}
     volumes:
       - ./src:/var/www/html
+      - ./docs:/var/www/docs:ro
       - ./apache-config/vhost.conf:/etc/apache2/sites-available/000-default.conf
+
     depends_on:
       - db
 
@@ -36,6 +38,17 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     depends_on:
       - db
+
+  netdata:
+    image: netdata/netdata:latest
+    container_name: mi_netdata
+    ports:
+      - "19999:19999"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    restart: unless-stopped
 
 volumes:
   db_data:

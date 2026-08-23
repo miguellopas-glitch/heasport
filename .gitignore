@@ -12,3 +12,14 @@
 
 # Archivos temporales de LibreOffice
 .~lock.*#
+# Copias completas y volcados de restauración
+backup-*.sql
+backup-*.tar.gz
+backups/
+docs/*antes*.sql
+docs/heasport-listo-para-migracion-*.sql
+docs/backup-*/
+docs/*.antes-*.txt
+
+# Copia descargada utilizada para la instalación
+docs/zapatillas_registro_pedidos.php
