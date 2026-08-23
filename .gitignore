@@ -23,3 +23,9 @@ docs/*.antes-*.txt
 
 # Copia descargada utilizada para la instalación
 docs/zapatillas_registro_pedidos.php
+
+# Capturas de evidencias locales
+docs/UA*.png
+docs/UA*.jpg
+docs/UA*.jpeg
+docs/Screenshot_*.jpg
