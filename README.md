@@ -26,8 +26,27 @@ El proyecto integra catálogo XML, base de datos MySQL, registro e inicio de ses
 | `phpmyadmin` | phpMyAdmin | Administración local de MySQL |
 | `netdata` | Netdata | Monitorización de contenedores y recursos |
 | Servicio central | XML + XSD sobre HTTPS | Integración distribuida y comprobación de referencias externas |
+| Traefik | Proxy inverso compartido | Encaminamiento del subdominio al contenedor web en producción |
+| Cloudflare Tunnel | Publicación HTTPS | Acceso externo sin exponer directamente los puertos de los contenedores |
 
 La imagen del servicio web se construye con el `Dockerfile`, que habilita `pdo_mysql` y el módulo `headers` de Apache.
+
+En local, Docker Compose agrupa la aplicación, MySQL, phpMyAdmin y Netdata. En producción, el contenedor web se conecta además a la red externa `web-proxy`; Traefik recibe la petición del subdominio y la envía al puerto interno 80 de `heasport-web-1`. Cloudflare Tunnel proporciona la entrada HTTPS hacia Traefik.
+
+## Decisiones de configuración y justificación
+
+| Decisión | Justificación |
+| --- | --- |
+| Docker Compose para separar `web`, `db`, `phpmyadmin` y monitorización | Permite reproducir el entorno y mantener cada responsabilidad en un servicio independiente. |
+| Variables y contraseñas en `.env` | Evita incluir credenciales reales en el código y permite usar valores distintos en local y producción. |
+| Usuario MySQL de aplicación en lugar de `root` | Limita los privilegios utilizados por PHP y reduce el impacto de un posible error. |
+| Volumen persistente `db_data` | Conserva la base de datos aunque se vuelvan a crear los contenedores. |
+| Consultas preparadas, hash de contraseñas y transacciones | Protege los datos de los usuarios y mantiene juntos el pedido, su detalle y el pago simulado. |
+| XSD independiente para cada XML | El catálogo propio y el servicio central tienen contratos diferentes y deben validarse sin mezclarse. |
+| Traefik y red externa `web-proxy` en producción | Varios proyectos pueden compartir los puertos 80/443 y resolverse por subdominio. |
+| Puertos de `web`, MySQL y phpMyAdmin sin publicación directa en producción | Reduce la superficie expuesta; el acceso público se realiza únicamente a través del proxy y el túnel. |
+| Cloudflare Tunnel para la publicación HTTPS | Evita abrir puertos entrantes del servidor y centraliza el acceso mediante el dominio asignado. |
+| Copias SQL transferidas fuera de Git | Los datos y respaldos no forman parte del historial público del código. |
 
 ## Estructura principal
 
@@ -149,6 +168,24 @@ docker compose up -d --build
 | phpMyAdmin | `http://localhost:8082/` |
 | Netdata | `http://localhost:19999/` |
 
+## Proceso de despliegue en producción
+
+El despliegue real de HeaSport se realizó en el servidor compartido mediante SSH:
+
+1. Se comprobó que el repositorio local estaba actualizado y se publicó la rama `main` en GitHub.
+2. En el servidor se clonó el repositorio en `/home/miguel/produccion/alumnos/heasport`.
+3. Antes de adaptar la configuración se guardó una copia del `docker-compose.yml` original.
+4. El volcado autorizado de la base de datos se transfirió mediante `scp`, fuera del repositorio.
+5. Se creó `.env` desde `.env.example`, se asignaron contraseñas de producción y se limitaron sus permisos con `chmod 600`.
+6. Se preparó Compose para producción: sin puertos públicos para los contenedores, con límites de recursos y conexión del servicio web a la red externa `web-proxy`.
+7. Se inició primero MySQL, se esperó a que respondiera y se restauró el volcado. Después se comprobaron las seis tablas y sus registros.
+8. Se construyó e inició la aplicación PHP/Apache y se validó la sintaxis de todos los archivos PHP.
+9. Se añadió `/home/cipimplatacion/produccion/proxy/dynamic/miguel.yml` para que Traefik encaminara `miguel.cip-curso-ifcd0210.uk` hacia `http://heasport-web-1:80`.
+10. Se configuró Cloudflare Tunnel en el servidor para enviar el tráfico del dominio a Traefik y se añadió HeaSport al fichero de datos del portal común.
+11. Finalmente se verificaron las páginas principales, el registro e inicio de sesión y un pedido completo, confirmando su persistencia en `pedidos`, `detalle_pedido` y `pagos`.
+
+La base de datos se restauró antes de iniciar todas las funciones de la aplicación para evitar peticiones sobre tablas inexistentes. Las pruebas finales se hicieron tanto desde el servidor como desde la URL pública.
+
 ## Comprobaciones
 
 Validar la configuración de Compose:
@@ -186,6 +223,44 @@ Las credenciales, copias SQL, archivos temporales y respaldos completos están e
 ```bash
 git log --oneline
 ```
+
+## Anexo A — Contrato XSD del servicio central
+
+Este es el contrato real que valida la respuesta XML consumida por HeaSport y que se conserva también en `docs/catalogo.xsd`:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="catalogo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="item" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="nombre" type="xs:string"/>
+              <xs:element name="precio" type="xs:decimal"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>
+```
+
+### Datos recibidos y procesamiento
+
+La respuesta contiene un elemento raíz `catalogo` y uno o varios elementos `item`. Cada `item` aporta un `nombre` de tipo texto y un `precio` decimal.
+
+El recorrido real de esos datos es el siguiente:
+
+1. `src/config/config.php` proporciona la URL HTTPS del catálogo central.
+2. `src/app/servicio_central.php` descarga la respuesta con un tiempo máximo para evitar que una caída externa bloquee la página.
+3. `DOMDocument` carga el contenido sin resolver recursos de red adicionales.
+4. `schemaValidate()` comprueba la respuesta con `docs/catalogo.xsd`. Una estructura o un tipo incorrectos hacen que se rechace.
+5. Cuando el XML es válido, se convierte a `SimpleXML` y se recorren sus elementos `item`, leyendo `nombre` y `precio`.
+6. HeaSport informa de cuántas referencias externas han sido verificadas, pero no mezcla esos productos genéricos con su catálogo comercial de zapatillas.
+7. Si el servicio falla o devuelve un XML inválido, el error se registra y `zapatillas.xml` continúa proporcionando el catálogo propio.
 
 ## Autor y finalidad
 
